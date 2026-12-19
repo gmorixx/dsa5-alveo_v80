@@ -1,0 +1,8 @@
+/project/
+/project_sdt/
+/.Xil/
+*.jou
+*.log
+*.str
+*.xpe
+*.swp
