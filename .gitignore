@@ -1,6 +1,8 @@
 /project/
 /project.initial/
 /project_sdt/
+/external/amr/
+/build/
 /.Xil/
 /vivado_featurestore.json
 *.jou
