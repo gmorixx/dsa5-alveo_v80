@@ -15,12 +15,24 @@ V80 の SDT 生成スクリプト (`alveo_v80/platforms/scripts/gen_sdt.tcl`) �
 
 | パス | 内容 |
 | --- | --- |
+| `bd/` | 保存済みの BD と関連 XCI |
 | `ip/` | V80 の SMBus IP リポジトリ |
 | `scripts/` | BD、XSA、SDT の生成 Tcl |
 | `xdc/` | AMD 標準の実装制約 |
 | `Makefile` | Vivado ビルドの入口 |
 | `project/` | Vivado の生成プロジェクト |
 | `project_sdt/` | SDT の生成物 |
+
+## 開発
+
+```bash
+make project
+make gui
+```
+
+Vivado は `bd/v80_base/v80_base.bd`、`ip/` と `xdc/` のソースを直接参照します。BD の変更後は Validate Design と保存を行い、`.bd` と関連する `.xci` を Git 管理します。新規 clone 後は保存済み BD を使ってプロジェクトを生成します。保存済み BD がない場合は、標準の `scripts/config_bd.tcl` から初期 BD を作成します。
+
+`project.initial/` には、既存の実装プロジェクトから BD を移行した際の XSA、PDI と実行結果を退避しています。
 
 ## ビルド
 

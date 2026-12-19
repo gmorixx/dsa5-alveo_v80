@@ -8,9 +8,10 @@ set board alveo_v80
 set bd_tcl_dir ./scripts
 set output_dir ./xsa
 set output {xsa}
-set xdc_list {./xdc/impl.xdc ./xdc/impl.pins.xdc }
+set xdc_list [lsort [glob -nocomplain ./xdc/*.xdc]]
 set ip_repo_path {./ip}
 set jobs 8
+set project_only 0
 set cwd [pwd]
 
 
@@ -20,6 +21,8 @@ for { set i 0 } { $i < $argc } { incr i } {
   if { [lindex $argv $i] == "-jobs" } {
     incr i
     set jobs [lindex $argv $i]
+  } elseif { [lindex $argv $i] == "-project-only" } {
+    set project_only 1
   }
 
 }
@@ -37,19 +40,38 @@ set_property ip_repo_paths $ip_repo_path [current_project]
 update_ip_catalog
 
 set_property segmented_configuration true [current_project]
-source $bd_tcl_dir/config_bd.tcl
+
+# Keep editable block designs outside the generated Vivado project.
+set bd_dir [file normalize ./bd]
+set bd_file $bd_dir/$proj_name/$proj_name.bd
+if {[file exists $bd_file]} {
+  foreach child_bd [glob -nocomplain -directory $bd_dir */*.bd] {
+    if {$child_bd ne $bd_file} {add_files -norecurse $child_bd}
+  }
+  add_files -norecurse $bd_file
+  open_bd_design [get_files $bd_file]
+} else {
+  file mkdir $bd_dir
+  create_bd_design -dir $bd_dir $proj_name
+  source $bd_tcl_dir/config_bd.tcl
+}
 
 # Import constraint and hook files, and set their properties as required
 set_property used_in_synthesis false          [get_files *impl*.xdc]
 
-make_wrapper -files [get_files ${proj_name}.bd] -top
-import_files -force -norecurse $proj_dir/${proj_name}.srcs/sources_1/bd/${proj_name}/hdl/${proj_name}_wrapper.v
+validate_bd_design
+save_bd_design
+
+set wrapper [make_wrapper -files [get_files ${proj_name}.bd] -top -force]
+import_files -force -norecurse $wrapper
 update_compile_order
 set_property top ${proj_name}_wrapper [current_fileset]
 update_compile_order -fileset sources_1
 
-save_bd_design
-validate_bd_design
+if {$project_only} {
+  close_project
+  exit
+}
 
 # Generate all output products
 generate_target all [get_files ${proj_name}.bd]

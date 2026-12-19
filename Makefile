@@ -15,8 +15,12 @@ VIV_SCRIPTS_DIR = scripts
 VIV_TIMING_ERROR = "CRITICAL WARNING: \[Timing 38-282\] The design failed to meet the timing requirements"
 VIV_DESIGN = v80_base
 VIV_XSA = $(VIV_PRJ_DIR)/$(VIV_DESIGN).xsa
+VIV_XPR = $(VIV_PRJ_DIR)/$(VIV_DESIGN).xpr
 VIV_SRC = $(VIV_SCRIPTS_DIR)/main.tcl
 VIV_CONFIG = $(VIV_SCRIPTS_DIR)/config_bd.tcl
+VIV_BD = $(shell find bd -type f \( -name '*.bd' -o -name '*.xci' \) 2>/dev/null)
+VIV_IP = $(shell find ip -type f)
+VIV_XDC = $(wildcard xdc/*.xdc)
 
 # SDT generation
 VIV_SDT = project_sdt
@@ -27,6 +31,12 @@ SDT_SRC = $(SDT_SCRIPT_DIR)/gen_sdt.tcl
 .PHONY: help
 help:
 	@echo 'Usage:'
+	@echo ''
+	@echo '  make project'
+	@echo '    Generate an editable Vivado project'
+	@echo ''
+	@echo '  make gui'
+	@echo '    Open the Vivado project'
 	@echo ''
 	@echo '  make xsa [JOBS=<n>]'
 	@echo '    Generate xsa '
@@ -41,11 +51,18 @@ help:
 	@echo '    JOBS: optional param to set number of synthesis jobs (default: 8)'
 	@echo ''
 
-.PHONY: all
+.PHONY: all project gui xsa sdt
 all: xsa sdt
 
+project:
+	$(VIVADO) -mode batch -notrace -source $(VIV_SRC) -tclargs -project-only -jobs $(JOBS)
+
+gui:
+	@test -f $(VIV_XPR) || $(MAKE) project
+	$(VIVADO) $(VIV_XPR)
+
 xsa: $(VIV_XSA)
-$(VIV_XSA): $(VIV_SRC) $(VIV_CONFIG)
+$(VIV_XSA): Makefile $(VIV_SRC) $(VIV_CONFIG) $(VIV_BD) $(VIV_IP) $(VIV_XDC)
 	$(VIVADO) -mode batch -notrace -source $(VIV_SRC) -tclargs -jobs $(JOBS)
 	@grep $(VIV_TIMING_ERROR) vivado.log; if [ $$? = 0 ]; then exit 1; fi
 

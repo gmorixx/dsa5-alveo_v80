@@ -1,8 +1,16 @@
 /project/
+/project.initial/
 /project_sdt/
 /.Xil/
+/vivado_featurestore.json
 *.jou
 *.log
 *.str
 *.xpe
 *.swp
+
+# Keep BD and IP customization sources, but not generated output products.
+/bd/**
+!/bd/**/
+!/bd/**/*.bd
+!/bd/**/*.xci
