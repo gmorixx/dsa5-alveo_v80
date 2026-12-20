@@ -37,17 +37,30 @@ Vivado は `bd/v80_base/v80_base.bd`、`ip/` と `xdc/` のソースを直接参
 
 ### PCIe の PL 向け BAR
 
-カードエッジ PCIe（CPM PCIe1、Gen5 x8）の PF1 に 128 KiB の BAR4 を追加しています。BAR4 は 64-bit prefetchable な AXI Bridge Master で、BAR5 はその上位 32 bit です。
+カードエッジは **Gen5 x8 + x8** の独立したエンドポイントです。1 台のホストの x16 スロットで両方を列挙する場合は、x8/x8 の bifurcation を有効にします。[V80 の PCIe 仕様](https://docs.amd.com/r/en-US/ds1013-v80/PCIe-Connector)
 
-| 項目 | 設定 |
-| --- | --- |
-| PCIe BAR | PF1 BAR4、128 KiB |
-| PL 側 AXI アドレス | `0x020240000000`–`0x02024001FFFF` |
-| NoC PL ポート | `axi_noc_cips/M01_AXI` |
-| AXI4-MM | 512 bit、250 MHz（理論値 16 GB/s） |
-| PL メモリ | `pcie_bar4_bram_ctrl`、`pcie_bar4_bram`（128 KiB BRAM） |
+| 項目 | PCIe0 | PCIe1 |
+| --- | --- | --- |
+| カードエッジのレーン番号（0 始まり） | 8–15 | 0–7 |
+| GTYP バンク | 102、103 | 104、105 |
+| クロック設定 | SRNS（Slot Clock = 0） | SRNS（Slot Clock = 0） |
+| CPM5 モード | AXI Bridge | QDMA（AMR） |
+| PL 向け BAR | PF0 BAR0/1 | PF1 BAR4/5 |
+| PL 側 AXI アドレス | `0x020280000000`–`0x02028001FFFF` | `0x020240000000`–`0x02024001FFFF` |
+| CPM → NoC | `CPM_PCIE_NOC_0` | `CPM_PCIE_NOC_1` |
+| NoC → PL | `axi_noc_cips/M02_AXI` | `axi_noc_cips/M01_AXI` |
+| AXI BRAM Controller | `pcie0_bar0_bram_ctrl` | `pcie_bar4_bram_ctrl` |
+| 独立した 128 KiB BRAM | `pcie0_bar0_bram` | `pcie_bar4_bram` |
 
-BRAM の NoC 経路は `CPM_PCIE_NOC_1` を使用し、既存の PF0 BAR0、PF1 BAR0/2、HBM/DDR 経路の設定を保持します。新規経路の NoC 帯域要求は読み書き各 500 MB/s です。PCIe BAR アクセスの実効帯域はホストのトランザクションと NoC の競合に依存します。
+先頭の x8 は [AMR の PCIe1](https://xilinx.github.io/amr-docs/docs/3.0.0/V80/base-logic.html) です。[CPM5 の GTYP 配置](https://docs.amd.com/r/en-US/pg347-cpm-dma-bridge/GTYP-Quad-and-REFCLK-Placements) と MCIO 変換基板のレーン配線を照合して接続先を確認してください。
+
+両リンクで SRNS を指定しているため、ホスト側も SRNS 対応を確認して SSC を無効にします。V80 は従来どおり、[カードエッジから受けた 100 MHz REFCLK を基板上で両コントローラに分配](https://docs.amd.com/r/en-US/ds1013-v80/Clocking)します。2 ホスト接続で片方から REFCLK を供給する場合、供給元がクロックを停止すると両リンクに影響します。
+
+両 BAR は 64-bit prefetchable で、奇数番号の BAR は上位 32 bit です。ホストからは各 BAR 先頭からのオフセット `0x00000`–`0x1FFFF` を使用します。表の AXI アドレスは CPM で変換した後の値です。
+
+PCIe0 はホストから PL へのアクセス専用です。Bridge Slave と MSI/MSI-X は無効で、新しい BRAM は PS のアドレス空間に割り当てていません。PCIe1 の PF0 BAR0、PF1 BAR0/2、HBM・DDR 経路は維持しています。
+
+各経路の理論帯域は CPM 側の 128 bit × 1 GHz、PL 側の 512 bit × 250 MHz ともに片方向 16 GB/s です。各 BRAM に対する NoC 帯域要求は読み書き各 500 MB/s です。実効帯域はトランザクション長、読み書きの比率、HBM・DDR などの同時利用に依存します。[AMD PG347](https://docs.amd.com/r/en-US/pg347-cpm-dma-bridge/Data-Bandwidth-and-Performance-Tuning) と [PG313](https://docs.amd.com/r/en-US/pg313-network-on-chip/Read-and-Write-Bandwidth) を参照してください。
 
 ## ビルド
 

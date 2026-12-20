@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xF04064DD6CF31D07",
+      "boundary_crc": "0x450389BB483786B",
       "device": "xcv80-lsva4737-2MHP-e-S",
       "gen_directory": "../../project/v80_base.gen/sources_1/bd/v80_base",
       "name": "v80_base",
@@ -26,7 +26,10 @@
       },
       "pcie_bar4_bram_ctrl": "",
       "pcie_bar4_bram": "",
-      "pcie_bar4_reset": ""
+      "pcie_bar4_reset": "",
+      "pcie0_bar0_bram_ctrl": "",
+      "pcie0_bar0_bram": "",
+      "pcie0_bar0_reset": ""
     },
     "interface_ports": {
       "CH0_DDR4_0_0": {
@@ -574,6 +577,79 @@
             "direction": "I"
           }
         }
+      },
+      "gt_pcie_refclk0": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:diff_clock:1.0",
+        "vlnv": "xilinx.com:interface:diff_clock_rtl:1.0",
+        "parameters": {
+          "CAN_DEBUG": {
+            "value": "false",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        },
+        "port_maps": {
+          "CLK_N": {
+            "physical_name": "gt_pcie_refclk0_clk_n",
+            "direction": "I"
+          },
+          "CLK_P": {
+            "physical_name": "gt_pcie_refclk0_clk_p",
+            "direction": "I"
+          }
+        }
+      },
+      "gt_pciea0": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:gt:1.0",
+        "vlnv": "xilinx.com:interface:gt_rtl:1.0",
+        "parameters": {
+          "CAN_DEBUG": {
+            "value": "false",
+            "value_src": "default"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        },
+        "port_maps": {
+          "GRX_N": {
+            "physical_name": "gt_pciea0_grx_n",
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "GTX_N": {
+            "physical_name": "gt_pciea0_gtx_n",
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "GRX_P": {
+            "physical_name": "gt_pciea0_grx_p",
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "GTX_P": {
+            "physical_name": "gt_pciea0_gtx_p",
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
       }
     },
     "components": {
@@ -587,15 +663,19 @@
         "parameters": {
           "CPM_CONFIG": {
             "value": [
-              "CPM_PCIE0_MODES None CPM_PCIE1_ACS_CAP_ON 0 CPM_PCIE1_ARI_CAP_ENABLED 1 CPM_PCIE1_CFG_EXT_IF 0 CPM_PCIE1_CFG_VEND_ID 10ee CPM_PCIE1_COPY_PF0_QDMA_ENABLED 0 CPM_PCIE1_EXT_PCIE_CFG_SPACE_ENABLED None",
-              "CPM_PCIE1_FUNCTIONAL_MODE QDMA CPM_PCIE1_MAX_LINK_SPEED 32.0_GT/s CPM_PCIE1_MODES DMA CPM_PCIE1_MODE_SELECTION Advanced CPM_PCIE1_MSI_X_OPTIONS MSI-X_Internal CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_0",
-              "0x0000008000000000 CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_1 0x0000008040000000 CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_2 0x0000008080000000 CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_3 0x00000080C0000000",
-              "CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_4 0x0000008100000000 CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_5 0x0000008140000000 CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_0 0x000000803FFFFFFFF",
-              "CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_1 0x000000807FFFFFFFF CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_2 0x00000080BFFFFFFFF CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_3 0x00000080FFFFFFFFF",
-              "CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_4 0x000000813FFFFFFFF CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_5 0x000000817FFFFFFFF CPM_PCIE1_PF0_BAR0_QDMA_64BIT 1 CPM_PCIE1_PF0_BAR0_QDMA_ENABLED 1",
-              "CPM_PCIE1_PF0_BAR0_QDMA_PREFETCHABLE 0 CPM_PCIE1_PF0_BAR0_QDMA_SCALE Megabytes CPM_PCIE1_PF0_BAR0_QDMA_SIZE 8 CPM_PCIE1_PF0_BAR0_QDMA_TYPE AXI_Bridge_Master CPM_PCIE1_PF0_BAR2_QDMA_64BIT 0",
-              "CPM_PCIE1_PF0_BAR2_QDMA_ENABLED 0 CPM_PCIE1_PF0_BAR2_QDMA_PREFETCHABLE 0 CPM_PCIE1_PF0_BAR2_QDMA_SCALE Kilobytes CPM_PCIE1_PF0_BAR2_QDMA_SIZE 4 CPM_PCIE1_PF0_BAR2_QDMA_TYPE AXI_Bridge_Master",
-              "CPM_PCIE1_PF0_BASE_CLASS_VALUE 12 CPM_PCIE1_PF0_CFG_DEV_ID 50b4 CPM_PCIE1_PF0_CFG_SUBSYS_ID 000e CPM_PCIE1_PF0_DEV_CAP_FUNCTION_LEVEL_RESET_CAPABLE 0 CPM_PCIE1_PF0_MSIX_CAP_TABLE_OFFSET 40",
+              "CPM_PCIE0_ASYNC_MODE SRNS CPM_PCIE0_BRIDGE_AXI_SLAVE_IF 0 CPM_PCIE0_FUNCTIONAL_MODE AXI_Bridge CPM_PCIE0_MAX_LINK_SPEED 32.0_GT/s CPM_PCIE0_MODES DMA CPM_PCIE0_MODE_SELECTION Advanced",
+              "CPM_PCIE0_PF0_BAR0_BRIDGE_64BIT 1 CPM_PCIE0_PF0_BAR0_BRIDGE_ENABLED 1 CPM_PCIE0_PF0_BAR0_BRIDGE_PREFETCHABLE 1 CPM_PCIE0_PF0_BAR0_BRIDGE_SCALE Kilobytes CPM_PCIE0_PF0_BAR0_BRIDGE_SIZE 128",
+              "CPM_PCIE0_PF0_BAR0_BRIDGE_STEERING CPM_PCIE_NOC_0 CPM_PCIE0_PF0_LINK_STATUS_SLOT_CLOCK_CONFIG 0 CPM_PCIE0_PF0_MSIX_ENABLED 0 CPM_PCIE0_PF0_MSI_ENABLED 0 CPM_PCIE0_PF0_PCIEBAR2AXIBAR_BRIDGE_0",
+              "0x0000020280000000 CPM_PCIE0_PL_LINK_CAP_MAX_LINK_WIDTH X8 CPM_PCIE0_TL_PF_ENABLE_REG 1 CPM_PCIE1_ACS_CAP_ON 0 CPM_PCIE1_ARI_CAP_ENABLED 1 CPM_PCIE1_ASYNC_MODE SRNS CPM_PCIE1_CFG_EXT_IF 0",
+              "CPM_PCIE1_CFG_VEND_ID 10ee CPM_PCIE1_COPY_PF0_QDMA_ENABLED 0 CPM_PCIE1_EXT_PCIE_CFG_SPACE_ENABLED None CPM_PCIE1_FUNCTIONAL_MODE QDMA CPM_PCIE1_MAX_LINK_SPEED 32.0_GT/s CPM_PCIE1_MODES DMA",
+              "CPM_PCIE1_MODE_SELECTION Advanced CPM_PCIE1_MSI_X_OPTIONS MSI-X_Internal CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_0 0x0000008000000000 CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_1 0x0000008040000000",
+              "CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_2 0x0000008080000000 CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_3 0x00000080C0000000 CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_4 0x0000008100000000",
+              "CPM_PCIE1_PF0_AXIBAR2PCIE_BASEADDR_5 0x0000008140000000 CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_0 0x000000803FFFFFFFF CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_1 0x000000807FFFFFFFF",
+              "CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_2 0x00000080BFFFFFFFF CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_3 0x00000080FFFFFFFFF CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_4 0x000000813FFFFFFFF",
+              "CPM_PCIE1_PF0_AXIBAR2PCIE_HIGHADDR_5 0x000000817FFFFFFFF CPM_PCIE1_PF0_BAR0_QDMA_64BIT 1 CPM_PCIE1_PF0_BAR0_QDMA_ENABLED 1 CPM_PCIE1_PF0_BAR0_QDMA_PREFETCHABLE 0 CPM_PCIE1_PF0_BAR0_QDMA_SCALE",
+              "Megabytes CPM_PCIE1_PF0_BAR0_QDMA_SIZE 8 CPM_PCIE1_PF0_BAR0_QDMA_TYPE AXI_Bridge_Master CPM_PCIE1_PF0_BAR2_QDMA_64BIT 0 CPM_PCIE1_PF0_BAR2_QDMA_ENABLED 0 CPM_PCIE1_PF0_BAR2_QDMA_PREFETCHABLE 0",
+              "CPM_PCIE1_PF0_BAR2_QDMA_SCALE Kilobytes CPM_PCIE1_PF0_BAR2_QDMA_SIZE 4 CPM_PCIE1_PF0_BAR2_QDMA_TYPE AXI_Bridge_Master CPM_PCIE1_PF0_BASE_CLASS_VALUE 12 CPM_PCIE1_PF0_CFG_DEV_ID 50b4",
+              "CPM_PCIE1_PF0_CFG_SUBSYS_ID 000e CPM_PCIE1_PF0_DEV_CAP_FUNCTION_LEVEL_RESET_CAPABLE 0 CPM_PCIE1_PF0_LINK_STATUS_SLOT_CLOCK_CONFIG 0 CPM_PCIE1_PF0_MSIX_CAP_TABLE_OFFSET 40",
               "CPM_PCIE1_PF0_MSIX_CAP_TABLE_SIZE 1 CPM_PCIE1_PF0_MSIX_ENABLED 0 CPM_PCIE1_PF0_PCIEBAR2AXIBAR_QDMA_0 0x0000020100000000 CPM_PCIE1_PF0_SUB_CLASS_VALUE 00 CPM_PCIE1_PF1_BAR0_QDMA_64BIT 1",
               "CPM_PCIE1_PF1_BAR0_QDMA_ENABLED 1 CPM_PCIE1_PF1_BAR0_QDMA_PREFETCHABLE 1 CPM_PCIE1_PF1_BAR0_QDMA_SCALE Kilobytes CPM_PCIE1_PF1_BAR0_QDMA_SIZE 512 CPM_PCIE1_PF1_BAR0_QDMA_STEERING CPM_PCIE_NOC_1",
               "CPM_PCIE1_PF1_BAR0_QDMA_TYPE DMA CPM_PCIE1_PF1_BAR2_QDMA_64BIT 1 CPM_PCIE1_PF1_BAR2_QDMA_ENABLED 1 CPM_PCIE1_PF1_BAR2_QDMA_PREFETCHABLE 1 CPM_PCIE1_PF1_BAR2_QDMA_SCALE Megabytes",
@@ -603,7 +683,7 @@
               "CPM_PCIE1_PF1_BAR4_QDMA_PREFETCHABLE 1 CPM_PCIE1_PF1_BAR4_QDMA_SCALE Kilobytes CPM_PCIE1_PF1_BAR4_QDMA_SIZE 128 CPM_PCIE1_PF1_BAR4_QDMA_STEERING CPM_PCIE_NOC_1 CPM_PCIE1_PF1_BAR4_QDMA_TYPE",
               "AXI_Bridge_Master CPM_PCIE1_PF1_BASE_CLASS_VALUE 12 CPM_PCIE1_PF1_CFG_DEV_ID 50b5 CPM_PCIE1_PF1_CFG_SUBSYS_ID 000e CPM_PCIE1_PF1_CFG_SUBSYS_VEND_ID 10EE CPM_PCIE1_PF1_MSIX_CAP_TABLE_OFFSET 50000",
               "CPM_PCIE1_PF1_MSIX_CAP_TABLE_SIZE 8 CPM_PCIE1_PF1_MSIX_ENABLED 1 CPM_PCIE1_PF1_PCIEBAR2AXIBAR_QDMA_2 0x0000020200000000 CPM_PCIE1_PF1_PCIEBAR2AXIBAR_QDMA_4 0x0000020240000000",
-              "CPM_PCIE1_PF1_SUB_CLASS_VALUE 00 CPM_PCIE1_PL_LINK_CAP_MAX_LINK_WIDTH X8 CPM_PCIE1_TL_PF_ENABLE_REG 2"
+              "CPM_PCIE1_PF1_SUB_CLASS_VALUE 00 CPM_PCIE1_PL_LINK_CAP_MAX_LINK_WIDTH X8 CPM_PCIE1_TL_PF_ENABLE_REG 2 CPM_SHARE_GTREFCLK 0"
             ]
           },
           "PS_PMC_CONFIG": {
@@ -614,8 +694,8 @@
               "DESIGN_MODE 1",
               "DEVICE_INTEGRITY_MODE Custom",
               "IO_CONFIG_MODE Custom",
-              "PCIE_APERTURES_DUAL_ENABLE 0",
-              "PCIE_APERTURES_SINGLE_ENABLE 1",
+              "PCIE_APERTURES_DUAL_ENABLE 1",
+              "PCIE_APERTURES_SINGLE_ENABLE 0",
               "PMC_BANK_1_IO_STANDARD LVCMOS3.3",
               "PMC_CRP_OSPI_REF_CTRL_FREQMHZ 200",
               "PMC_CRP_PL0_REF_CTRL_FREQMHZ 100",
@@ -700,7 +780,7 @@
               "PS_MIO9 {{AUX_IO 0} {DIRECTION out} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 1} {SLEW slow} {USAGE Reserved}}",
               "PS_M_AXI_LPD_DATA_WIDTH 32",
               "PS_NUM_FABRIC_RESETS 1",
-              "PS_PCIE1_PERIPHERAL_ENABLE 0",
+              "PS_PCIE1_PERIPHERAL_ENABLE 1",
               "PS_PCIE2_PERIPHERAL_ENABLE 1",
               "PS_PCIE_EP_RESET1_IO {PMC_MIO 24}",
               "PS_PCIE_EP_RESET2_IO {PMC_MIO 25}",
@@ -942,10 +1022,20 @@
             "vlnv_bus_definition": "xilinx.com:interface:qdma_tm_dsc_sts:1.0",
             "vlnv": "xilinx.com:interface:qdma_tm_dsc_sts_rtl:1.0"
           },
+          "PCIE0_GT": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:gt:1.0",
+            "vlnv": "xilinx.com:interface:gt_rtl:1.0"
+          },
           "PCIE1_GT": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:gt:1.0",
             "vlnv": "xilinx.com:interface:gt_rtl:1.0"
+          },
+          "gt_refclk0": {
+            "mode": "Slave",
+            "vlnv_bus_definition": "xilinx.com:interface:diff_clock:1.0",
+            "vlnv": "xilinx.com:interface:diff_clock_rtl:1.0"
           },
           "gt_refclk1": {
             "mode": "Slave",
@@ -1427,7 +1517,7 @@
             "value": "0"
           },
           "NUM_MI": {
-            "value": "2"
+            "value": "3"
           },
           "NUM_NMI": {
             "value": "4"
@@ -1483,8 +1573,12 @@
                   "HBM13_PORT2 {read_bw {250} write_bw {250} read_avg_burst {4} write_avg_burst {4} initial_boot {true}}",
                   "HBM7_PORT0 {read_bw {250} write_bw {250} read_avg_burst {4} write_avg_burst {4} initial_boot {true}}",
                   "HBM13_PORT0 {read_bw {250} write_bw {250} read_avg_burst {4} write_avg_burst {4} initial_boot {true}}",
-                  "HBM2_PORT2 {read_bw {250} write_bw {250} read_avg_burst {4} write_avg_burst {4} initial_boot {true}}"
+                  "HBM2_PORT2 {read_bw {250} write_bw {250} read_avg_burst {4} write_avg_burst {4} initial_boot {true}}",
+                  "M02_AXI {read_bw {500} write_bw {500} read_avg_burst {16} write_avg_burst {16}}"
                 ]
+              },
+              "DEST_IDS": {
+                "value": "M02_AXI:0x80"
               },
               "REMAPS": {
                 "value": "M00_INI {{0x201_0000_0000 0x1000_0000 8M}}"
@@ -1493,11 +1587,12 @@
             "memory_map_ref": "S00_AXI",
             "bridges": [
               "M00_INI {{0x201_0000_0000 0x1000_0000 8M}}",
+              "M02_AXI",
               "M02_INI"
             ],
             "bd_attributes": {
               "BRIDGES": {
-                "value": "M00_INI {{0x201_0000_0000 0x1000_0000 8M}}:M02_INI",
+                "value": "M00_INI {{0x201_0000_0000 0x1000_0000 8M}}:M02_AXI:M02_INI",
                 "value_src": "auto"
               },
               "TYPE": {
@@ -1555,7 +1650,7 @@
                 ]
               },
               "DEST_IDS": {
-                "value": "M00_AXI:0x180:M01_AXI:0x40"
+                "value": "M00_AXI:0x1c0:M01_AXI:0x40"
               }
             },
             "memory_map_ref": "S01_AXI",
@@ -1641,7 +1736,7 @@
                 "value": "M02_INI {read_bw {500} write_bw {500} initial_boot {true} } M00_AXI {read_bw {500} write_bw {500} read_avg_burst {4} write_avg_burst {4} } M00_INI {read_bw {500} write_bw {500} initial_boot {true} }"
               },
               "DEST_IDS": {
-                "value": "M00_AXI:0x180"
+                "value": "M00_AXI:0x1c0"
               }
             },
             "bridges": [
@@ -1672,7 +1767,7 @@
                 "value": "M01_INI {read_bw {500} write_bw {500} initial_boot {true} } M03_INI {read_bw {500} write_bw {500} initial_boot {true} } M00_AXI {read_bw {500} write_bw {500} read_avg_burst {4} write_avg_burst {4} }"
               },
               "DEST_IDS": {
-                "value": "M00_AXI:0x180"
+                "value": "M00_AXI:0x1c0"
               }
             },
             "bridges": [
@@ -1703,7 +1798,7 @@
                 "value": "M02_INI {read_bw {500} write_bw {500} initial_boot {true} } M00_AXI {read_bw {500} write_bw {500} read_avg_burst {4} write_avg_burst {4} } M00_INI {read_bw {500} write_bw {500} initial_boot {true} }"
               },
               "DEST_IDS": {
-                "value": "M00_AXI:0x180"
+                "value": "M00_AXI:0x1c0"
               }
             },
             "bridges": [
@@ -1734,7 +1829,7 @@
                 "value": "M01_INI {read_bw {500} write_bw {500} initial_boot {true} } M03_INI {read_bw {500} write_bw {500} initial_boot {true} } M00_AXI {read_bw {500} write_bw {500} read_avg_burst {4} write_avg_burst {4} }"
               },
               "DEST_IDS": {
-                "value": "M00_AXI:0x180"
+                "value": "M00_AXI:0x1c0"
               }
             },
             "bridges": [
@@ -1798,6 +1893,33 @@
             "base_address": {
               "minimum": "0x020240000000",
               "maximum": "0x02024001FFFF",
+              "width": "64"
+            },
+            "bd_attributes": {
+              "TYPE": {
+                "value": "INTERIOR",
+                "value_src": "auto"
+              }
+            }
+          },
+          "M02_AXI": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "parameters": {
+              "APERTURES": {
+                "value": "{0x0000020280000000 128K}"
+              },
+              "CATEGORY": {
+                "value": "pl"
+              },
+              "DATA_WIDTH": {
+                "value": "512"
+              }
+            },
+            "base_address": {
+              "minimum": "0x020280000000",
+              "maximum": "0x02028001FFFF",
               "width": "64"
             },
             "bd_attributes": {
@@ -3457,6 +3579,62 @@
         "xci_path": "ip/v80_base_pcie_bar4_reset_0/v80_base_pcie_bar4_reset_0.xci",
         "inst_hier_path": "pcie_bar4_reset",
         "has_run_ip_tcl": "true"
+      },
+      "pcie0_bar0_bram_ctrl": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "ip_revision": "14",
+        "xci_name": "v80_base_pcie0_bar0_bram_ctrl_0",
+        "xci_path": "ip/v80_base_pcie0_bar0_bram_ctrl_0/v80_base_pcie0_bar0_bram_ctrl_0.xci",
+        "inst_hier_path": "pcie0_bar0_bram_ctrl",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "DATA_WIDTH": {
+            "value": "512"
+          },
+          "PROTOCOL": {
+            "value": "AXI4"
+          },
+          "SINGLE_PORT_BRAM": {
+            "value": "0"
+          }
+        },
+        "interface_ports": {
+          "S_AXI": {
+            "bd_attributes": {
+              "FUNCTION": {
+                "value": "BRAM_CTRL",
+                "value_src": "default"
+              }
+            }
+          }
+        }
+      },
+      "pcie0_bar0_bram": {
+        "vlnv": "xilinx.com:ip:emb_mem_gen:1.0",
+        "ip_revision": "12",
+        "xci_name": "v80_base_pcie0_bar0_bram_0",
+        "xci_path": "ip/v80_base_pcie0_bar0_bram_0/v80_base_pcie0_bar0_bram_0.xci",
+        "inst_hier_path": "pcie0_bar0_bram",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "MEMORY_PRIMITIVE": {
+            "value": "BRAM"
+          },
+          "MEMORY_TYPE": {
+            "value": "True_Dual_Port_RAM"
+          },
+          "USE_MEMORY_BLOCK": {
+            "value": "Memory_Controller"
+          }
+        }
+      },
+      "pcie0_bar0_reset": {
+        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
+        "ip_revision": "18",
+        "xci_name": "v80_base_pcie0_bar0_reset_0",
+        "xci_path": "ip/v80_base_pcie0_bar0_reset_0/v80_base_pcie0_bar0_reset_0.xci",
+        "inst_hier_path": "pcie0_bar0_reset",
+        "has_run_ip_tcl": "true"
       }
     },
     "interface_nets": {
@@ -3482,6 +3660,12 @@
         "interface_ports": [
           "axi_noc_cips/M01_INI",
           "axi_noc_mc_ddr4_0/S01_INI"
+        ]
+      },
+      "axi_noc_cips_M02_AXI": {
+        "interface_ports": [
+          "axi_noc_cips/M02_AXI",
+          "pcie0_bar0_bram_ctrl/S_AXI"
         ]
       },
       "axi_noc_cips_M02_INI": {
@@ -3556,6 +3740,12 @@
           "smbus_hier/S00_AXI"
         ]
       },
+      "cips_PCIE0_GT": {
+        "interface_ports": [
+          "gt_pciea0",
+          "cips/PCIE0_GT"
+        ]
+      },
       "cips_PCIE1_GT": {
         "interface_ports": [
           "cips/PCIE1_GT",
@@ -3566,6 +3756,12 @@
         "interface_ports": [
           "cips/PMC_NOC_AXI_0",
           "axi_noc_cips/S02_AXI"
+        ]
+      },
+      "gt_pcie_refclk0_1": {
+        "interface_ports": [
+          "gt_pcie_refclk0",
+          "cips/gt_refclk0"
         ]
       },
       "gt_pcie_refclk_1": {
@@ -3584,6 +3780,18 @@
         "interface_ports": [
           "hbm_ref_clk_1",
           "axi_noc_cips/hbm_ref_clk1"
+        ]
+      },
+      "pcie0_bar0_bram_ctrl_BRAM_PORTA": {
+        "interface_ports": [
+          "pcie0_bar0_bram_ctrl/BRAM_PORTA",
+          "pcie0_bar0_bram/BRAM_PORTA"
+        ]
+      },
+      "pcie0_bar0_bram_ctrl_BRAM_PORTB": {
+        "interface_ports": [
+          "pcie0_bar0_bram_ctrl/BRAM_PORTB",
+          "pcie0_bar0_bram/BRAM_PORTB"
         ]
       },
       "pcie_bar4_bram_ctrl_BRAM_PORTA": {
@@ -3675,7 +3883,8 @@
         "ports": [
           "cips/pl0_resetn",
           "proc_sys_reset_0/ext_reset_in",
-          "pcie_bar4_reset/ext_reset_in"
+          "pcie_bar4_reset/ext_reset_in",
+          "pcie0_bar0_reset/ext_reset_in"
         ]
       },
       "cips_pl2_ref_clk": {
@@ -3684,13 +3893,23 @@
           "cips/dma1_intrfc_clk",
           "axi_noc_cips/aclk9",
           "pcie_bar4_bram_ctrl/s_axi_aclk",
-          "pcie_bar4_reset/slowest_sync_clk"
+          "pcie_bar4_reset/slowest_sync_clk",
+          "pcie0_bar0_bram_ctrl/s_axi_aclk",
+          "pcie0_bar0_reset/slowest_sync_clk",
+          "cips/dma0_intrfc_clk"
         ]
       },
       "cips_pmc_axi_noc_axi0_clk": {
         "ports": [
           "cips/pmc_axi_noc_axi0_clk",
           "axi_noc_cips/aclk2"
+        ]
+      },
+      "pcie0_bar0_reset_peripheral_aresetn": {
+        "ports": [
+          "pcie0_bar0_reset/peripheral_aresetn",
+          "pcie0_bar0_bram_ctrl/s_axi_aresetn",
+          "cips/dma0_intrfc_resetn"
         ]
       },
       "pcie_bar4_reset_peripheral_aresetn": {
@@ -3900,6 +4119,11 @@
                 "address_block": "/axi_noc_mc_ddr4_1/S00_INI/C0_DDR_CH2",
                 "offset": "0x0000060000000000",
                 "range": "32G"
+              },
+              "SEG_pcie0_bar0_bram_ctrl_Mem0": {
+                "address_block": "/pcie0_bar0_bram_ctrl/S_AXI/Mem0",
+                "offset": "0x0000020280000000",
+                "range": "128K"
               }
             }
           },
