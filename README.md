@@ -35,6 +35,20 @@ make gui
 
 Vivado は `bd/v80_base/v80_base.bd`、`ip/` と `xdc/` のソースを直接参照します。BD の変更後は Validate Design と保存を行い、`.bd` と関連する `.xci` を Git 管理します。新規 clone 後は保存済み BD を使ってプロジェクトを生成します。保存済み BD がない場合は、標準の `scripts/config_bd.tcl` から初期 BD を作成します。
 
+### PCIe の PL 向け BAR
+
+カードエッジ PCIe（CPM PCIe1、Gen5 x8）の PF1 に 128 KiB の BAR4 を追加しています。BAR4 は 64-bit prefetchable な AXI Bridge Master で、BAR5 はその上位 32 bit です。
+
+| 項目 | 設定 |
+| --- | --- |
+| PCIe BAR | PF1 BAR4、128 KiB |
+| PL 側 AXI アドレス | `0x020240000000`–`0x02024001FFFF` |
+| NoC PL ポート | `axi_noc_cips/M01_AXI` |
+| AXI4-MM | 512 bit、250 MHz（理論値 16 GB/s） |
+| PL メモリ | `pcie_bar4_bram_ctrl`、`pcie_bar4_bram`（128 KiB BRAM） |
+
+BRAM の NoC 経路は `CPM_PCIE_NOC_1` を使用し、既存の PF0 BAR0、PF1 BAR0/2、HBM/DDR 経路の設定を保持します。新規経路の NoC 帯域要求は読み書き各 500 MB/s です。PCIe BAR アクセスの実効帯域はホストのトランザクションと NoC の競合に依存します。
+
 ## ビルド
 
 Vivado の環境を有効化し、リポジトリ直下で実行します。

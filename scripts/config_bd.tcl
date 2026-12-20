@@ -106,6 +106,8 @@ xilinx.com:ip:axi_noc:*\
 xilinx.com:ip:proc_sys_reset:*\
 xilinx.com:ip:smartconnect:*\
 xilinx.com:ip:axi_gpio:*\
+xilinx.com:ip:axi_bram_ctrl:*\
+xilinx.com:ip:emb_mem_gen:*\
 xilinx.com:ip:smbus:*\
 "
 
@@ -1000,3 +1002,6 @@ proc create_root_design { parentCell } {
 ##################################################################
 
 create_root_design ""
+source [file join [file dirname [info script]] add_pcie_bram.tcl]
+validate_bd_design
+save_bd_design
